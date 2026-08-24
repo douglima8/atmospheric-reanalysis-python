@@ -134,12 +134,3 @@ GitHub: [@douglima8](https://github.com/douglima8)
 
 ---
 
-## License
-
-This project is distributed under the **MIT License**.
-
-See the `LICENSE` file for details.
-
-
----
-
