@@ -119,7 +119,7 @@ The `requirements.txt` file provides the Python dependencies required by the wor
 </p>
 
 <p align="center">
-  Scan the QR code or visit <a href="https://linktr.ee/douglima8">linktr.ee/douglima8</a>
+  Scan the QR code to explore the world of numerical modeling applied to meteorology!
 </p>
 
 ---
