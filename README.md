@@ -110,9 +110,23 @@ The `requirements.txt` file provides the Python dependencies required by the wor
 
 ---
 
+## Connect
+
+<p align="center">
+  <a href="https://linktr.ee/douglima8">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Flinktr.ee%2Fdouglima8" alt="Douglas Lima Linktree QR Code" width="180">
+  </a>
+</p>
+
+<p align="center">
+  Scan the QR code or visit <a href="https://linktr.ee/douglima8">linktr.ee/douglima8</a>
+</p>
+
+---
+
 ## Author
 
-**Douglas Lima de Bem**
+**Douglas Lima**
 
 Meteorology / Atmospheric Sciences
 
@@ -125,6 +139,7 @@ GitHub: [@douglima8](https://github.com/douglima8)
 This project is distributed under the **MIT License**.
 
 See the `LICENSE` file for details.
+
 
 ---
 
