@@ -1,45 +1,130 @@
 # Atmospheric Reanalyses in Python
 
-A reproducible Python workflow for **downloading, processing, visualizing, intercomparing, and evaluating atmospheric reanalysis data**, with a focus on **MERRA-2 (NASA/GMAO)** and **CAMS EAC4 (ECMWF/Copernicus)**.
+A practical Python workflow for **downloading, processing, visualizing, intercomparing, and evaluating atmospheric reanalysis data**, with a focus on:
 
-This repository provides a practical framework for working with atmospheric composition and meteorological reanalysis datasets, covering the complete workflow from data acquisition and preprocessing to visualization, statistical comparison, and evaluation against observational datasets.
+- **MERRA-2** — NASA Global Modeling and Assimilation Office (GMAO)
+- **CAMS EAC4** — Copernicus Atmosphere Monitoring Service / ECMWF
 
-The examples focus particularly on **aerosol variability and transport over South America**, including applications related to biomass-burning events and regional atmospheric composition.
+The notebooks provide a workflow from data acquisition to atmospheric composition analysis, with examples focused on **aerosols, meteorological conditions, and biomass-burning transport over South America**.
+
+<p align="center">
+  <a href="https://colab.research.google.com/github/douglima8/atmospheric-reanalysis-python/blob/main/01_Download_Reanalysis.ipynb">
+    <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open Download Notebook in Colab">
+  </a>
+  &nbsp;
+  <a href="https://colab.research.google.com/github/douglima8/atmospheric-reanalysis-python/blob/main/02_Visualization_Reanalysis.ipynb">
+    <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open Visualization Notebook in Colab">
+  </a>
+</p>
 
 ---
 
-## Repository Structure
+## Overview
+
+Atmospheric reanalysis datasets combine numerical models with observations to provide spatially and temporally consistent representations of the atmosphere.
+
+This repository demonstrates how to work with two widely used atmospheric composition reanalyses: **MERRA-2** and **CAMS EAC4**.
+
+### MERRA-2
+
+The **Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2)** is produced by NASA's Global Modeling and Assimilation Office (GMAO). MERRA-2 aerosol optical depth is directly constrained by assimilated aerosol observations, whereas aerosol surface mass concentrations and related quantities are model-derived products.
+
+### CAMS EAC4
+
+The **CAMS Global Reanalysis (EAC4)** is produced by ECMWF through the Copernicus Atmosphere Monitoring Service.
+
+The workflow retrieves atmospheric composition and meteorological variables using the Copernicus Atmosphere Data Store API.
+
+Because MERRA-2 and CAMS EAC4 differ in spatial resolution, temporal resolution, model formulation, and variable definitions, appropriate harmonization is required before direct comparison.
+
+---
+
+## Repository structure
+
+```text
+atmospheric-reanalysis-python/
+│
+├── 01_Download_Reanalysis.ipynb
+├── 02_Visualization_Reanalysis.ipynb
+├── requirements.txt
+├── README.md
+├── LICENSE
+└── .gitignore
+```
 
 ### `01_Download_Reanalysis.ipynb`
 
-This notebook contains the workflow for downloading and preprocessing atmospheric reanalysis data from MERRA-2 and CAMS EAC4. The workflow is designed to reduce unnecessary data transfer and storage by downloading only the variables and spatial domains required for the analysis.
+Downloads and preprocesses MERRA-2 and CAMS EAC4 data.
 
----
+The notebook follows a simple principle:
+
+> **Never download more data than necessary.**
+
+For MERRA-2, spatial and variable subsetting is performed during data acquisition whenever possible, reducing data transfer and storage requirements. For CAMS EAC4, requests are organized through the Copernicus Atmosphere Data Store API.
 
 ### `02_Visualization_Reanalysis.ipynb`
 
-This notebook provides the analysis and visualization workflow for the downloaded MERRA-2 and CAMS EAC4 datasets.
-
-Since both reanalyses differ in spatial resolution, temporal resolution, variable definitions, and model formulation, the notebook performs the required harmonization before direct comparison.
-
-Statistical metrics include:
-
-- **Bias**
-- **Root Mean Square Error (RMSE)**
-- **Pearson correlation coefficient**
+Performs the analysis and visualization of the downloaded datasets.
 
 ---
 
-## Evaluation with Observations
-
-A direct comparison between MERRA-2 and CAMS should not be interpreted as independent validation, since atmospheric reanalysis systems may assimilate similar observational datasets.
-
-For this reason, the workflow also considers comparisons with observational products.
+## Observational evaluation
 
 ### AERONET
 
-Ground-based sun-photometer observations can be used to evaluate aerosol optical depth at specific locations.
+Ground-based sun-photometer measurements from the **AErosol RObotic NETwork (AERONET)** can be used to evaluate aerosol optical depth at individual stations.
 
 ### MODIS
 
-MODIS satellite observations can also be used to provide broader spatial context for aerosol optical depth.
+Satellite aerosol products from the **Moderate Resolution Imaging Spectroradiometer (MODIS)** can provide broader spatial context for the evaluation of aerosol optical depth.
+
+---
+
+## Requirements
+
+The workflow was developed for **Python 3.10+**.
+
+Install the required Python packages with:
+
+```bash
+pip install -r requirements.txt
+```
+
+Google Colab users can also execute the installation cells provided directly in the notebooks.
+
+---
+
+
+## Reproducibility
+
+To reproduce an analysis:
+
+1. Use the same Python environment.
+2. Record the analysis period.
+3. Record the geographical domain.
+4. Record the variables and collections used.
+5. Preserve the original downloaded datasets.
+6. Document any spatial or temporal interpolation applied before comparison.
+
+The `requirements.txt` file provides the Python dependencies required by the workflow.
+
+---
+
+## Author
+
+**Douglas Lima de Bem**
+
+Meteorology / Atmospheric Sciences
+
+GitHub: [@douglima8](https://github.com/douglima8)
+
+---
+
+## License
+
+This project is distributed under the **MIT License**.
+
+See the `LICENSE` file for details.
+
+---
+
